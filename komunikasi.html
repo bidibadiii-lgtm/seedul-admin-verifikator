@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>Komunikasi | SEE'DUL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/workflow.js" defer></script>
+  <script src="js/communications.js" defer></script>
+</head>
+<body class="app-page">
+  <div class="app-layout">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">S</span><span>SEE'DUL</span></a>
+      <p class="sidebar-label">MENU ADMIN</p>
+      <nav class="side-nav" aria-label="Navigasi Admin">
+        <a class="nav-link" href="admin.html"><span aria-hidden="true">⌂</span> Ringkasan</a>
+        <a class="nav-link" href="manajemen-verifikator.html"><span aria-hidden="true">◎</span> Manajemen Verifikator</a>
+        <a class="nav-link" href="hasil-verifikasi.html"><span aria-hidden="true">✓</span> Hasil Verifikasi</a>
+        <a class="nav-link is-active" href="komunikasi.html" aria-current="page"><span aria-hidden="true">✉</span> Komunikasi</a>
+        <a class="nav-link" href="pembayaran.html"><span aria-hidden="true">Rp</span> Validasi Pembayaran</a>
+        <a class="nav-link" href="penyaluran.html"><span aria-hidden="true">↗</span> Penyaluran Dana</a>
+      </nav>
+      <div class="sidebar-actions"><a class="sidebar-bottom" href="notifikasi.html"><span>◉</span> Simulasi inbox</a><button class="sidebar-bottom sidebar-sign-out" type="button" data-sign-out><span>⇥</span> Keluar</button></div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar"><button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-sidebar">☰</button><div class="breadcrumb">Portal <span>/</span> Komunikasi</div><button class="user-chip profile-button" type="button" data-account-profile-open><span class="avatar">A</span><span data-auth-name>Administrator</span></button></header>
+      <main class="page-content">
+        <section class="page-heading"><div><p class="eyebrow">PUSAT PESAN</p><h1>Komunikasi &amp; notifikasi</h1><p class="muted">Kirim informasi kepada verifikator, petani, dan investor.</p></div><a class="button button-outline" href="notifikasi.html">Buka simulasi inbox</a></section>
+        <div class="notification-scope-note"><strong>Simulasi lokal:</strong> inbox memakai localStorage pada origin/browser yang sama. Portal Petani/Investor di domain berbeda membutuhkan backend atau database bersama untuk sinkronisasi.</div>
+        <div class="form-message" data-communication-message role="status" aria-live="polite" hidden></div>
+        <section class="section-block panel-card" aria-labelledby="compose-title">
+          <div class="section-heading"><div><p class="eyebrow">PESAN BARU</p><h2 id="compose-title">Buat komunikasi</h2></div></div>
+          <form class="communication-form" data-communication-form>
+            <label class="field-label">Peran penerima<select name="recipientRole" required><option value="verifikator">Mitra Verifikator</option><option value="petani">Petani</option><option value="investor">Investor</option></select></label>
+            <label class="field-label">Nama penerima<select name="recipientId" data-recipient-select required></select></label>
+            <label class="field-label">Kategori<select name="category" required><option>Instruksi</option><option>Penugasan</option><option>Koreksi hasil pemeriksaan</option><option>Permintaan revisi dokumen</option><option>Keputusan pengajuan</option><option>Perkembangan proyek</option><option>Status pendanaan</option><option>Informasi penyaluran dana</option><option>Pemberitahuan</option></select></label>
+            <label class="field-label">Pengajuan terkait (opsional)<select name="applicationId" data-application-select><option value="">Tidak terkait pengajuan</option></select></label>
+            <label class="field-label field-wide">Judul<input name="title" type="text" maxlength="120" required placeholder="Contoh: Instruksi pemeriksaan dokumen"></label>
+            <label class="field-label field-wide">Isi pesan<textarea name="body" rows="5" maxlength="1500" required placeholder="Tuliskan informasi yang jelas dan relevan."></textarea></label>
+            <div class="communication-form-actions field-wide"><p>Pesan langsung masuk ke inbox simulasi penerima setelah disimpan.</p><button class="button button-primary" type="submit">Kirim pesan</button></div>
+          </form>
+        </section>
+        <section class="section-block panel-card">
+          <div class="section-heading"><div><p class="eyebrow">ARSIP PESAN</p><h2>Riwayat komunikasi</h2></div><label class="filter-control"><select data-message-filter aria-label="Filter riwayat"><option value="all">Semua peran</option><option value="verifikator">Verifikator</option><option value="petani">Petani</option><option value="investor">Investor</option></select></label></div>
+          <div class="communication-list" data-communication-list></div>
+        </section>
+        <p class="storage-status" data-storage-status role="status" aria-live="polite"></p>
+      </main>
+      <footer class="app-footer">SEE'DUL <span>·</span> Komunikasi operasional</footer>
+    </div>
+  </div>
+  <dialog class="account-profile-dialog" data-account-profile aria-labelledby="profile-title">
+    <div class="dialog-heading"><div><p class="eyebrow">AKUN AKTIF</p><h2 id="profile-title">Profil akun</h2></div></div>
+    <dl class="profile-details">
+      <div><dt>Nama lengkap</dt><dd data-profile="name"></dd></div><div><dt>Email</dt><dd data-profile="email"></dd></div>
+      <div><dt>Peran</dt><dd data-profile="role"></dd></div><div><dt>Nomor HP</dt><dd data-profile="phone"></dd></div>
+      <div><dt>NIK</dt><dd data-profile="nik"></dd></div><div><dt>Divisi / departemen</dt><dd data-profile="department"></dd></div>
+      <div><dt>Jabatan</dt><dd data-profile="position"></dd></div><div><dt>Kantor cabang</dt><dd data-profile="branch"></dd></div>
+      <div><dt>Status registrasi</dt><dd data-profile="status"></dd></div>
+    </dl>
+    <section class="profile-signature"><h3>Tanda tangan digital</h3><img data-profile-signature alt="Tanda tangan digital tersimpan" hidden></section>
+    <section class="profile-signature"><h3>Dokumen terdaftar</h3><ul data-profile-documents></ul></section>
+    <p class="security-note">Password dan PIN tidak ditampilkan pada profil.</p>
+    <div class="dialog-footer"><form method="dialog"><button class="button button-secondary" type="submit">Tutup</button></form></div>
+  </dialog>
+</body>
+</html>

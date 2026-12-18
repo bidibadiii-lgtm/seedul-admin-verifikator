@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>Dashboard Mitra Verifikator | SEE'DUL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/workflow.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/verifikator.js" defer></script>
+</head>
+<body class="app-page" data-dashboard-role="verifikator">
+  <div class="app-layout">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SEE'DUL</span>
+      </a>
+      <p class="sidebar-label">MENU VERIFIKATOR</p>
+      <nav class="side-nav" aria-label="Navigasi Mitra Verifikator">
+        <a class="nav-link is-active" href="verifikator.html" aria-current="page"><span aria-hidden="true">⌂</span> Ringkasan</a>
+        <a class="nav-link" href="#tugas"><span aria-hidden="true">▤</span> Tugas Verifikasi</a>
+        <a class="nav-link" href="notifikasi.html"><span aria-hidden="true">◉</span> Notifikasi</a>
+        <a class="nav-link" href="#profil"><span aria-hidden="true">◎</span> Profil Mitra</a>
+      </nav>
+      <div class="sidebar-actions">
+        <a class="sidebar-bottom" href="index.html"><span aria-hidden="true">↪</span> Ganti peran</a>
+        <button class="sidebar-bottom sidebar-sign-out" type="button" data-sign-out><span aria-hidden="true">⇥</span> Keluar</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-sidebar">☰</button>
+        <div class="breadcrumb">Portal <span>/</span> Mitra Verifikator</div>
+        <button class="user-chip profile-button" type="button" data-account-profile-open aria-label="Buka profil akun">
+          <span class="avatar avatar-yellow">V</span><span data-auth-name>Mitra Verifikator</span>
+        </button>
+      </header>
+      <main class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">RUANG KERJA MITRA</p>
+            <h1>Ringkasan</h1>
+            <p class="muted">Lihat gambaran tugas verifikasi Anda.</p>
+          </div>
+          <div class="page-heading-tools">
+            <div class="verifier-picker" id="profil"><span>Identitas masuk</span><strong data-verifier-name>Mitra Verifikator</strong></div>
+            <span class="date-pill" data-current-date></span>
+          </div>
+        </section>
+
+        <section class="welcome-banner welcome-banner-yellow">
+          <div>
+            <p class="banner-kicker">SELAMAT DATANG</p>
+            <h2>Halo, Mitra!</h2>
+            <p>Ruang kerja untuk mendukung proses verifikasi SEE'DUL.</p>
+          </div>
+          <span class="banner-decoration" aria-hidden="true">V</span>
+        </section>
+
+        <section class="section-block" aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">SEKILAS</p><h2>Status tugas Anda</h2></div>
+            <span class="section-caption">Data simulasi</span>
+          </div>
+          <div class="stats-grid stats-grid-two">
+            <article class="stat-card"><span class="stat-label">Tugas aktif</span><strong data-stat="assigned">0</strong><span class="stat-foot">Ditugaskan kepada Anda</span></article>
+            <article class="stat-card"><span class="stat-label">Selesai diverifikasi</span><strong data-stat="completed">0</strong><span class="stat-foot">Disetujui atau ditolak</span></article>
+          </div>
+        </section>
+
+        <section class="section-block application-section" id="tugas" aria-labelledby="applications-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">TUGAS SAYA</p><h2 id="applications-title">Pengajuan yang ditugaskan</h2></div>
+            <span class="section-caption">Hanya pengajuan Anda</span>
+          </div>
+          <div class="list-controls">
+            <label class="search-control"><span class="visually-hidden">Cari pengajuan</span><span aria-hidden="true">⌕</span><input type="search" placeholder="Cari nama, komoditas, lokasi..." data-list-search></label>
+            <label class="filter-control"><span class="visually-hidden">Filter status</span><select data-list-status-filter><option>Semua</option><option>Menunggu Verifikasi</option><option>Sedang Diperiksa</option><option>Menunggu Keputusan Admin</option><option>Perlu Revisi Petani</option><option>Perlu Perbaikan Verifikator</option><option>Disetujui Admin</option><option>Ditolak</option></select></label>
+          </div>
+          <div class="application-list" data-application-list></div>
+        </section>
+        <p class="storage-status" data-storage-status role="status" aria-live="polite"></p>
+      </main>
+      <footer class="app-footer">SEE'DUL <span>·</span> Fondasi antarmuka Mitra Verifikator</footer>
+    </div>
+  </div>
+  <dialog class="application-dialog" data-application-dialog aria-labelledby="application-dialog-title"></dialog>
+  <dialog class="account-profile-dialog" data-account-profile aria-labelledby="profile-title">
+    <div class="dialog-heading"><div><p class="eyebrow">AKUN AKTIF</p><h2 id="profile-title">Profil akun</h2></div></div>
+    <dl class="profile-details">
+      <div><dt>Nama lengkap</dt><dd data-profile="name"></dd></div>
+      <div><dt>Email</dt><dd data-profile="email"></dd></div>
+      <div><dt>Peran</dt><dd data-profile="role"></dd></div>
+      <div><dt>Nomor HP</dt><dd data-profile="phone"></dd></div>
+      <div><dt>NIK</dt><dd data-profile="nik"></dd></div>
+      <div><dt>Divisi / departemen</dt><dd data-profile="department"></dd></div>
+      <div><dt>Jabatan</dt><dd data-profile="position"></dd></div>
+      <div><dt>Kantor cabang</dt><dd data-profile="branch"></dd></div>
+      <div><dt>Status registrasi</dt><dd data-profile="status"></dd></div>
+    </dl>
+    <section class="profile-signature"><h3>Tanda tangan digital</h3><img data-profile-signature alt="Tanda tangan digital tersimpan" hidden></section>
+    <section class="profile-signature"><h3>Dokumen terdaftar</h3><ul data-profile-documents></ul></section>
+    <p class="security-note">Password dan PIN tidak ditampilkan pada profil.</p>
+    <div class="dialog-footer"><form method="dialog"><button class="button button-secondary" type="submit">Tutup</button></form></div>
+  </dialog>
+</body>
+</html>

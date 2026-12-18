@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>Daftar Akun | SEE'DUL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="landing-page auth-page">
+  <main class="landing-shell">
+    <a class="brand brand-light" href="index.html" aria-label="SEE'DUL Beranda">
+      <span class="brand-mark" aria-hidden="true">S</span><span>SEE'DUL</span>
+    </a>
+    <section class="auth-card registration-card" aria-labelledby="register-title">
+      <a class="back-link" href="index.html">← Kembali ke pilih peran</a>
+      <p class="eyebrow">REGISTRASI <span data-auth-role-label>MITRA VERIFIKATOR</span></p>
+      <h1 id="register-title">Buat akun SEE'DUL</h1>
+      <p class="auth-intro">Lengkapi setiap tahap untuk mengaktifkan akun Anda.</p>
+
+      <ol class="registration-steps" aria-label="Tahapan registrasi">
+        <li class="is-current" data-step-indicator="1"><span>1</span><small>Identitas</small></li>
+        <li data-step-indicator="2"><span>2</span><small>Pekerjaan</small></li>
+        <li data-step-indicator="3"><span>3</span><small>Verifikasi</small></li>
+        <li data-step-indicator="4"><span>4</span><small>Tanda tangan</small></li>
+      </ol>
+
+      <p class="form-message" data-register-message role="status" aria-live="polite" hidden></p>
+      <form class="auth-form registration-form" data-register-form novalidate>
+        <section class="registration-step-panel" data-registration-step="1" aria-labelledby="identity-step-title">
+          <div class="form-step-heading"><p class="eyebrow">TAHAP 1 DARI 4</p><h2 id="identity-step-title">Identitas diri</h2></div>
+          <label class="form-field">Nama lengkap
+            <input name="fullName" autocomplete="name" placeholder="Sesuai identitas resmi" required>
+          </label>
+          <label class="form-field">Email resmi
+            <input name="email" type="email" autocomplete="email" placeholder="nama@instansi.id" required>
+          </label>
+          <div class="form-grid">
+            <label class="form-field">Nomor HP
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xx xxxx xxxx" required>
+            </label>
+            <label class="form-field">NIK
+              <input name="nik" inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" placeholder="16 angka" required>
+            </label>
+          </div>
+          <label class="form-field">Password <span class="field-help">Minimal 8 karakter</span>
+            <span class="password-control">
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Buat password" required>
+              <button type="button" class="password-toggle" data-toggle-password aria-controls="register-password" aria-pressed="false">Tampilkan</button>
+            </span>
+          </label>
+          <label class="form-field">Konfirmasi password
+            <span class="password-control">
+              <input id="register-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Ulangi password" required>
+              <button type="button" class="password-toggle" data-toggle-password aria-controls="register-password-confirm" aria-pressed="false">Tampilkan</button>
+            </span>
+          </label>
+          <label class="form-field">PIN keamanan <span class="field-help">6 angka; tidak akan ditampilkan di profil</span>
+            <input name="pin" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="••••••" required>
+          </label>
+        </section>
+
+        <section class="registration-step-panel" data-registration-step="2" aria-labelledby="work-step-title" hidden>
+          <div class="form-step-heading"><p class="eyebrow">TAHAP 2 DARI 4</p><h2 id="work-step-title">Jabatan dan pekerjaan</h2></div>
+          <label class="form-field">Divisi / departemen
+            <input name="department" placeholder="Contoh: Kemitraan Lapangan" required>
+          </label>
+          <label class="form-field"><span data-position-label>Jabatan / posisi</span>
+            <input name="position" placeholder="Masukkan jabatan" required>
+          </label>
+          <label class="form-field">Kantor cabang
+            <input name="branch" placeholder="Contoh: Yogyakarta" required>
+          </label>
+          <label class="form-field" data-referral-field hidden>Kode Referral Admin
+            <input name="referralCode" placeholder="Masukkan kode referral admin">
+          </label>
+          <label class="form-field upload-field">Kartu identitas pegawai
+            <input name="employeeCard" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required>
+            <span class="field-help">PDF atau gambar, maksimal 5 MB.</span>
+          </label>
+          <label class="form-field upload-field">Surat tugas
+            <input name="assignmentLetter" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required>
+            <span class="field-help">PDF atau gambar, maksimal 5 MB.</span>
+          </label>
+          <p class="local-file-note">Berkas hanya divalidasi di browser. Prototipe menyimpan nama dan metadata berkas, bukan mengunggah isi file.</p>
+        </section>
+
+        <section class="registration-step-panel" data-registration-step="3" aria-labelledby="verify-step-title" hidden>
+          <div class="form-step-heading"><p class="eyebrow">TAHAP 3 DARI 4</p><h2 id="verify-step-title">Verifikasi akun &amp; persetujuan</h2></div>
+          <p class="step-copy">Periksa kembali ringkasan identitas dan pekerjaan sebelum menyetujui pendaftaran.</p>
+          <dl class="verification-summary" data-verification-summary></dl>
+          <label class="terms-check">
+            <input name="terms" type="checkbox" required>
+            <span>Saya menyatakan data yang diisi benar dan menyetujui syarat serta ketentuan penggunaan SEE'DUL.</span>
+          </label>
+          <p class="local-file-note">Verifikasi pada prototipe ini adalah pemeriksaan data di perangkat. Email/OTP belum diintegrasikan.</p>
+        </section>
+
+        <section class="registration-step-panel" data-registration-step="4" aria-labelledby="signature-step-title" hidden>
+          <div class="form-step-heading"><p class="eyebrow">TAHAP 4 DARI 4</p><h2 id="signature-step-title">Tanda tangan digital</h2></div>
+          <p class="step-copy">Gambar tanda tangan pada area di bawah menggunakan mouse atau layar sentuh.</p>
+          <canvas class="signature-canvas" data-signature-canvas width="900" height="260" aria-label="Area menggambar tanda tangan"></canvas>
+          <div class="signature-tools">
+            <button class="button button-secondary" type="button" data-clear-signature>Hapus</button>
+            <button class="button button-secondary" type="button" data-repeat-signature>Ulangi</button>
+            <button class="button button-outline" type="button" data-save-signature>Simpan Tanda Tangan</button>
+          </div>
+          <div class="saved-signature" data-saved-signature hidden>
+            <div><strong>Tanda tangan tersimpan</strong><span>Pratinjau ini juga tersimpan di browser.</span></div>
+            <img data-signature-preview alt="Pratinjau tanda tangan yang disimpan">
+          </div>
+          <p class="signature-message" data-signature-message role="status" aria-live="polite"></p>
+          <p class="security-note">Tanda tangan disimpan sebagai gambar di localStorage perangkat ini. Jangan gunakan data sensitif pada prototipe publik.</p>
+        </section>
+
+        <div class="registration-actions">
+          <button class="button button-secondary" type="button" data-step-back hidden>Kembali</button>
+          <button class="button button-primary" type="button" data-step-next>Lanjut</button>
+          <button class="button button-primary" type="submit" data-registration-submit hidden>Daftar Akun</button>
+        </div>
+      </form>
+      <p class="auth-switch">Sudah memiliki akun? <a data-login-link href="login.html?role=verifikator">Login di sini</a></p>
+      <p class="security-note">Akun disimpan lokal untuk demonstrasi. Ini bukan autentikasi aman untuk produksi.</p>
+    </section>
+    <footer class="landing-footer">SEE'DUL <span aria-hidden="true">·</span> Portal Admin &amp; Mitra Verifikator</footer>
+  </main>
+</body>
+</html>

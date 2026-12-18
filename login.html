@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>Login | SEE'DUL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="landing-page auth-page">
+  <main class="landing-shell">
+    <a class="brand brand-light" href="index.html" aria-label="SEE'DUL Beranda">
+      <span class="brand-mark" aria-hidden="true">S</span><span>SEE'DUL</span>
+    </a>
+    <section class="auth-card" aria-labelledby="login-title">
+      <a class="back-link" href="index.html">← Kembali ke pilih peran</a>
+      <p class="eyebrow">PORTAL <span data-auth-role-label>ADMIN</span></p>
+      <h1 id="login-title">Masuk ke SEE'DUL</h1>
+      <p class="auth-intro">Login menggunakan akun sesuai peran yang Anda pilih.</p>
+      <p class="form-message" data-login-message role="status" aria-live="polite" hidden></p>
+      <form class="auth-form" data-login-form novalidate>
+        <label class="form-field">Email
+          <input type="email" name="email" autocomplete="username" placeholder="nama@email.com" required>
+        </label>
+        <label class="form-field">Password
+          <span class="password-control">
+            <input id="login-password" type="password" name="password" autocomplete="current-password" placeholder="Masukkan password" required>
+            <button type="button" class="password-toggle" data-toggle-password aria-controls="login-password" aria-pressed="false">Tampilkan</button>
+          </span>
+        </label>
+        <button class="button button-primary auth-submit" type="submit">Login</button>
+      </form>
+
+      <div class="auth-divider"><span>atau</span></div>
+      <button class="google-button" type="button" data-google-sign-in>
+        <span class="google-mark" aria-hidden="true">G</span> Lanjutkan dengan Google
+      </button>
+      <p class="google-notice" data-google-notice role="status" aria-live="polite" hidden></p>
+      <p class="auth-switch">Belum memiliki akun? <a data-register-link href="register.html?role=admin">Daftar di sini</a></p>
+
+      <aside class="demo-access" data-demo-access>
+        <strong>Akun demo untuk presentasi</strong>
+        <span data-demo-email></span>
+        <span data-demo-password></span>
+      </aside>
+      <p class="security-note">Prototipe lokal: login hanya simulasi di browser ini dan bukan autentikasi aman untuk penggunaan produksi.</p>
+    </section>
+    <footer class="landing-footer">SEE'DUL <span aria-hidden="true">·</span> Portal Admin &amp; Mitra Verifikator</footer>
+  </main>
+</body>
+</html>

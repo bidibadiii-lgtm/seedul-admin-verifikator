@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>SEE'DUL | Pilih Akses</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="landing-page">
+  <main class="landing-shell">
+    <a class="brand brand-light" href="index.html" aria-label="SEE'DUL Beranda">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span>SEE'DUL</span>
+    </a>
+
+    <section class="welcome-card" aria-labelledby="welcome-title">
+      <p class="eyebrow">PORTAL VERIFIKASI</p>
+      <h1 id="welcome-title">Selamat datang di SEE'DUL</h1>
+      <p class="welcome-copy">Pilih peran untuk masuk atau membuat akun SEE'DUL.</p>
+
+      <div class="role-options" data-role-options>
+        <button class="role-card role-card-button" type="button" data-role-select="admin">
+          <span class="role-icon role-icon-admin" aria-hidden="true">A</span>
+          <span class="role-card-copy">
+            <strong>Admin</strong>
+            <span>Kelola data dan pantau proses verifikasi.</span>
+          </span>
+          <span class="role-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="role-card role-card-button" type="button" data-role-select="verifikator">
+          <span class="role-icon role-icon-verifier" aria-hidden="true">V</span>
+          <span class="role-card-copy">
+            <strong>Mitra Verifikator</strong>
+            <span>Akses tugas verifikasi sebagai mitra.</span>
+          </span>
+          <span class="role-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <section class="access-options" data-access-options hidden aria-labelledby="access-title">
+        <div class="access-heading">
+          <div><p class="eyebrow">AKSES <span data-selected-role-label>ADMIN</span></p><h2 id="access-title">Bagaimana Anda ingin melanjutkan?</h2></div>
+          <button class="text-button" type="button" data-role-back>Ganti peran</button>
+        </div>
+        <div class="access-actions">
+          <a class="access-action access-action-primary" data-access-link="login" href="login.html?role=admin"><strong>Login</strong><span>Masuk ke akun yang sudah terdaftar.</span><span class="access-arrow" aria-hidden="true">→</span></a>
+          <a class="access-action" data-access-link="register" href="register.html?role=admin"><strong>Daftar Akun</strong><span>Buat akun baru untuk peran ini.</span><span class="access-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <p class="prototype-note">Portal Admin &amp; Mitra Verifikator • Simulasi lokal</p>
+    </section>
+    <footer class="landing-footer">SEE'DUL <span aria-hidden="true">·</span> Portal Admin &amp; Mitra Verifikator</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174d38">
+  <title>Dashboard Admin | SEE'DUL</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/workflow.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="app-page" data-dashboard-role="admin">
+  <div class="app-layout">
+    <aside class="sidebar" id="site-sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SEE'DUL</span>
+      </a>
+      <p class="sidebar-label">MENU ADMIN</p>
+      <nav class="side-nav" aria-label="Navigasi Admin">
+        <a class="nav-link is-active" href="admin.html" aria-current="page"><span aria-hidden="true">⌂</span> Ringkasan</a>
+        <a class="nav-link" href="manajemen-verifikator.html"><span aria-hidden="true">◎</span> Manajemen Verifikator</a>
+        <a class="nav-link" href="hasil-verifikasi.html"><span aria-hidden="true">✓</span> Hasil Verifikasi</a>
+        <a class="nav-link" href="komunikasi.html"><span aria-hidden="true">✉</span> Komunikasi</a>
+        <a class="nav-link" href="notifikasi.html"><span aria-hidden="true">◉</span> Simulasi Inbox</a>
+        <a class="nav-link" href="pembayaran.html"><span aria-hidden="true">Rp</span> Validasi Pembayaran</a>
+        <a class="nav-link" href="penyaluran.html"><span aria-hidden="true">↗</span> Penyaluran Dana</a>
+      </nav>
+      <div class="sidebar-actions">
+        <a class="sidebar-bottom" href="index.html"><span aria-hidden="true">↪</span> Ganti peran</a>
+        <button class="sidebar-bottom sidebar-sign-out" type="button" data-sign-out><span aria-hidden="true">⇥</span> Keluar</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-sidebar">☰</button>
+        <div class="breadcrumb">Portal <span>/</span> Admin</div>
+        <button class="user-chip profile-button" type="button" data-account-profile-open aria-label="Buka profil akun">
+          <span class="avatar">A</span><span data-auth-name>Administrator</span>
+        </button>
+      </header>
+      <main class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">RUANG KERJA ADMIN</p>
+            <h1>Ringkasan</h1>
+            <p class="muted">Pantau aktivitas dan kelola proses verifikasi.</p>
+          </div>
+          <span class="date-pill" data-current-date></span>
+        </section>
+
+        <section class="welcome-banner">
+          <div>
+            <p class="banner-kicker">SELAMAT DATANG</p>
+            <h2>Halo, Admin!</h2>
+            <p>Pusat pengendalian operasional pengajuan dan kemitraan SEE'DUL.</p>
+          </div>
+          <span class="banner-decoration" aria-hidden="true">S</span>
+        </section>
+
+        <section class="section-block" aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">SEKILAS</p><h2 id="overview-title">Ringkasan pengajuan</h2></div>
+            <span class="section-caption">Data simulasi</span>
+          </div>
+          <div class="stats-grid stats-grid-eight">
+            <article class="stat-card"><span class="stat-label">Seluruh pengajuan</span><strong data-admin-stat="applications">0</strong><span class="stat-foot">Semua status</span></article>
+            <article class="stat-card"><span class="stat-label">Menunggu penugasan</span><strong data-admin-stat="unassigned">0</strong><span class="stat-foot">Perlu verifikator</span></article>
+            <article class="stat-card"><span class="stat-label">Sedang diperiksa</span><strong data-admin-stat="inReview">0</strong><span class="stat-foot">Dalam pemeriksaan mitra</span></article>
+            <article class="stat-card"><span class="stat-label">Menunggu keputusan Admin</span><strong data-admin-stat="awaitingAdmin">0</strong><span class="stat-foot">Hasil dari verifikator</span></article>
+            <article class="stat-card"><span class="stat-label">Memerlukan revisi</span><strong data-admin-stat="revisions">0</strong><span class="stat-foot">Petani / verifikator</span></article>
+            <article class="stat-card"><span class="stat-label">Verifikator aktif</span><strong data-admin-stat="verifiers">0</strong><span class="stat-foot">Mitra terdaftar aktif</span></article>
+            <article class="stat-card"><span class="stat-label">Pembayaran menunggu validasi</span><strong data-admin-stat="paymentsPending">0</strong><span class="stat-foot">Perlu diperiksa</span></article>
+            <article class="stat-card"><span class="stat-label">Dana tersalurkan</span><strong class="stat-currency" data-admin-stat="disbursements">Rp0</strong><span class="stat-foot" data-admin-stat-foot="disbursements">0 transaksi selesai</span></article>
+          </div>
+        </section>
+
+        <section class="section-block admin-operations-grid" aria-label="Antrian operasional Admin">
+          <a class="operation-card" href="manajemen-verifikator.html#penugasan"><span class="operation-card-icon">◎</span><span><strong>Penugasan verifikator</strong><small><b data-admin-stat="unassigned">0</b> pengajuan menunggu penugasan</small></span><span class="role-arrow">→</span></a>
+          <a class="operation-card" href="hasil-verifikasi.html"><span class="operation-card-icon operation-icon-yellow">✓</span><span><strong>Keputusan hasil pemeriksaan</strong><small><b data-admin-stat="awaitingAdmin">0</b> hasil menunggu Admin</small></span><span class="role-arrow">→</span></a>
+          <a class="operation-card" href="pembayaran.html"><span class="operation-card-icon">Rp</span><span><strong>Validasi pembayaran</strong><small><b data-admin-stat="paymentsPending">0</b> transaksi menunggu validasi</small></span><span class="role-arrow">→</span></a>
+          <a class="operation-card" href="komunikasi.html"><span class="operation-card-icon operation-icon-yellow">✉</span><span><strong>Pusat komunikasi</strong><small><b data-admin-stat="unreadMessages">0</b> pesan belum dibaca</small></span><span class="role-arrow">→</span></a>
+        </section>
+
+        <section class="section-block dashboard-two-column">
+          <div class="panel-card">
+            <div class="section-heading"><div><p class="eyebrow">HASIL PEMERIKSAAN</p><h2>Menunggu keputusan Admin</h2></div><a class="section-caption section-link" href="hasil-verifikasi.html">Lihat semua →</a></div>
+            <div class="compact-queue" data-admin-results-preview></div>
+          </div>
+          <div class="panel-card">
+            <div class="section-heading"><div><p class="eyebrow">MITRA</p><h2>Ringkasan verifikator</h2></div><a class="section-caption section-link" href="manajemen-verifikator.html">Kelola →</a></div>
+            <div class="compact-verifiers" data-admin-verifiers-preview></div>
+          </div>
+        </section>
+
+        <section class="section-block application-section" id="data" aria-labelledby="applications-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">PANTAUAN OPERASIONAL</p><h2 id="applications-title">Seluruh pengajuan pendanaan</h2></div>
+            <a class="section-caption section-link" href="manajemen-verifikator.html">Atur penugasan →</a>
+          </div>
+          <div class="list-controls">
+            <label class="search-control"><span class="visually-hidden">Cari pengajuan</span><span aria-hidden="true">⌕</span><input type="search" placeholder="Cari nama, komoditas, lokasi..." data-list-search></label>
+            <label class="filter-control"><span class="visually-hidden">Filter status</span><select data-list-status-filter><option>Semua</option><option>Belum Ditugaskan</option><option>Menunggu Verifikasi</option><option>Sedang Diperiksa</option><option>Menunggu Keputusan Admin</option><option>Perlu Revisi Petani</option><option>Perlu Perbaikan Verifikator</option><option>Disetujui Admin</option><option>Ditolak</option></select></label>
+          </div>
+          <div class="application-list" data-application-list></div>
+        </section>
+        <p class="storage-status" data-storage-status role="status" aria-live="polite"></p>
+      </main>
+      <footer class="app-footer">SEE'DUL <span>·</span> Pusat kendali operasional Admin</footer>
+    </div>
+  </div>
+  <dialog class="application-dialog" data-application-dialog aria-labelledby="application-dialog-title"></dialog>
+  <dialog class="account-profile-dialog" data-account-profile aria-labelledby="profile-title">
+    <div class="dialog-heading"><div><p class="eyebrow">AKUN AKTIF</p><h2 id="profile-title">Profil akun</h2></div></div>
+    <dl class="profile-details">
+      <div><dt>Nama lengkap</dt><dd data-profile="name"></dd></div>
+      <div><dt>Email</dt><dd data-profile="email"></dd></div>
+      <div><dt>Peran</dt><dd data-profile="role"></dd></div>
+      <div><dt>Nomor HP</dt><dd data-profile="phone"></dd></div>
+      <div><dt>NIK</dt><dd data-profile="nik"></dd></div>
+      <div><dt>Divisi / departemen</dt><dd data-profile="department"></dd></div>
+      <div><dt>Jabatan</dt><dd data-profile="position"></dd></div>
+      <div><dt>Kantor cabang</dt><dd data-profile="branch"></dd></div>
+      <div><dt>Status registrasi</dt><dd data-profile="status"></dd></div>
+    </dl>
+    <section class="profile-signature"><h3>Tanda tangan digital</h3><img data-profile-signature alt="Tanda tangan digital tersimpan" hidden></section>
+    <section class="profile-signature"><h3>Dokumen terdaftar</h3><ul data-profile-documents></ul></section>
+    <p class="security-note">Password dan PIN tidak ditampilkan pada profil.</p>
+    <div class="dialog-footer"><form method="dialog"><button class="button button-secondary" type="submit">Tutup</button></form></div>
+  </dialog>
+</body>
+</html>
